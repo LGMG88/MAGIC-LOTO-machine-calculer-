@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b2e"><title>LOTO 227 PRO</title>
+<style>
+:root{--nav:#101b2e;--blue:#2868d8;--bg:#f3f5f9;--card:#fff;--ink:#172033;--muted:#697586;--line:#e1e6ef;--green:#16834a;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Arial,sans-serif}
+header{background:var(--nav);color:white;padding:16px;display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:12px;background:var(--blue);display:grid;place-items:center;font-weight:900}header h1{font-size:19px;margin:0}header p{font-size:12px;color:#cbd5e1;margin:2px 0 0}
+main{max-width:1050px;margin:auto;padding:14px}.tabs{display:flex;gap:8px;margin-bottom:14px}.tab{border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;flex:1}.tab.active{background:var(--nav);color:white}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:13px}h2{font-size:20px;margin:0 0 5px}h3{font-size:15px;margin:0 0 10px}.muted{color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:13px}.workspace{display:grid;grid-template-columns:1fr 1fr;gap:13px;align-items:stretch}.subpanel{min-width:0;background:#f9fbfe;border:1px solid var(--line);border-radius:11px;padding:13px}.automatic-panel{border-top:3px solid var(--blue)}.manual-panel{border-top:3px solid var(--green)}.csv-section{border-top:1px solid var(--line);margin-top:16px;padding-top:13px}.management-panel>.row{margin-top:0}.magic-panel{border:2px solid #d6a400;background:#fffdf5}
+.numbers{display:grid;grid-template-columns:repeat(10,minmax(27px,1fr));gap:6px;margin:10px 0 14px}.ball{border:1px solid #d6dce6;background:#fff;border-radius:50%;aspect-ratio:1;min-width:0;font-weight:700;cursor:pointer;font-size:13px}.ball.selected{background:var(--blue);border-color:var(--blue);color:white}.ball.star.selected{background:#e2a400;border-color:#e2a400;color:#111}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button,.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--blue);color:white;font-weight:700;cursor:pointer}.secondary{background:#e9eef7;color:#23324a}.danger{background:#fff0ef;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kpi{background:#f6f8fb;border-radius:10px;padding:10px}.kpi strong{display:block;font-size:20px}.kpi span{font-size:11px;color:var(--muted)}
+input[type=number],input[type=text],textarea{border:1px solid var(--line);border-radius:8px;padding:9px;font-size:15px;width:100%;max-width:100%}input[type=number]{max-width:180px}label{font-size:13px;font-weight:600}.check{display:flex;align-items:center;gap:7px;font-size:13px;margin:8px 0}
+.ticket{border:1px solid var(--line);border-radius:11px;padding:11px;margin:8px 0}.ticket-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.mini-balls{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.mini{background:#edf2fa;border-radius:50%;width:29px;height:29px;display:grid;place-items:center;font-size:12px;font-weight:700}.mini.gold{background:#fff0bd}
+.notice{background:#fff8e6;border:1px solid #f1dfaa;padding:10px;border-radius:9px;font-size:12px;color:#604b13;margin:10px 0}.result{font-size:13px;padding:8px;border-radius:8px;background:#f4f7fb;margin-top:7px}.hidden{display:none!important}.total{font-size:26px;font-weight:800}.foot{font-size:11px;color:var(--muted);padding:10px 2px}.batch button{min-width:70px}.filelabel{display:inline-block;background:#e9eef7;color:#23324a;padding:10px 13px;border-radius:9px;font-weight:700;font-size:13px;cursor:pointer}
+@media(max-width:720px){.workspace,.layout{grid-template-columns:1fr}.numbers{grid-template-columns:repeat(7,minmax(28px,1fr))}.kpis{grid-template-columns:repeat(3,1fr)}main{padding:10px}}
+@media print{header,.tabs,.no-print{display:none!important}body{background:white}.panel{break-inside:avoid}}
+</style></head><body>
+<header><div class="logo">227</div><div><h1>LOTO 227 PRO</h1><p>Gestionnaire de grilles • Loto & EuroMillions</p></div></header>
+<main>
+<div class="tabs"><button class="tab active" id="tab-loto" onclick="setGame('loto')">LOTO</button><button class="tab" id="tab-euro" onclick="setGame('euro')">EUROMILLIONS</button></div>
+<div class="notice"><strong>LOTO 227 PRO est un générateur de grilles Loto et EuroMillions avec la fonction MAGIC.</strong> Cette application prépare vos numéros : aucun pari n’est enregistré et aucun paiement ne vous sera demandé ici. Recopiez ensuite vos grilles sur le site officiel FDJ. Les prix et options affichés sont indicatifs ; toute option (2nd Tirage ou Étoile+) doit être choisie et réglée directement auprès de la FDJ.</div>
+<section class="panel magic-panel no-print">
+ <div class="row" style="margin:0"><div><h2 style="margin:0;color:#8a6200">MAGIC</h2><div class="muted">MAGIC génère des grilles en écartant les combinaisons complètes déjà sorties dans l’historique du jeu. Activez-le <strong>avant</strong> de générer vos grilles pour les filtrer automatiquement, ou <strong>après</strong> pour régénérer vos grilles enregistrées. Aucune liste de résultats à consulter : les grilles sont directement remplacées si nécessaire.</div></div><button id="magicButton" style="background:#b98200" onclick="toggleMagic()">Activer MAGIC</button></div>
+ <div id="magicStatus" class="muted" style="margin-top:7px">Désactivé • Historique prévu : Loto depuis octobre 2008 • EuroMillions depuis février 2004.</div>
+</section>
+<section class="panel no-print management-panel">
+ <div class="row"><div><h2>Gestion des grilles</h2><div class="muted">Générez automatiquement vos grilles ou composez-les vous-même. Les deux modes sont réunis ici.</div></div></div>
+ <div class="workspace">
+  <section class="subpanel automatic-panel">
+   <h3>Gestion automatique des grilles</h3>
+   <div class="kpis">
+    <div class="kpi"><strong id="entryCount">0</strong><span>Grilles enregistrées</span></div>
+    <div class="kpi"><strong id="totalComb">0</strong><span>Combinaisons simples</span></div>
+    <div class="kpi"><strong class="total" id="totalCost">0,00 €</strong><span>Coût total estimé</span></div>
+   </div>
+   <div class="row"><label for="budget">Budget (€)</label><input id="budget" type="number" min="0" step="0.10" placeholder="Ex. 50" oninput="updateBudgetPreview()"><strong id="budgetState">Quantité selon budget : —</strong></div>
+   <div class="muted" id="budgetHint">Saisissez un budget pour calculer automatiquement le nombre de grilles. Sans budget, indiquez une quantité.</div>
+   <div class="row" style="justify-content:flex-start">
+    <label for="batchQty">Nombre de grilles si budget vide</label>
+    <input id="batchQty" type="number" min="1" step="1" value="1" inputmode="numeric" placeholder="Ex. 10">
+    <button onclick="generateFromInput()">Générer</button>
+   </div>
+   <div class="actions">
+    <button class="danger" onclick="clearCurrentGame()">Effacer le jeu sélectionné</button>
+    <button class="danger" onclick="clearBasket()">Tout supprimer</button>
+   </div>
+   <div class="muted">La génération remplace les grilles du jeu sélectionné. « Effacer » supprime uniquement celles de ce jeu. « Tout supprimer » efface les grilles des deux jeux.</div>
+   <div id="batchMessage" class="result hidden"></div>
+  </section>
+  <section class="subpanel manual-panel">
+   <h3>Gestion manuelle des grilles</h3>
+   <div class="row"><div><h2 id="gameTitle">Créer une grille Loto</h2><div class="muted" id="gameSubtitle">5 à 9 numéros • 1 à 10 numéros Chance</div></div><span class="muted" id="gamePrice">2,20 € la combinaison simple</span></div>
+   <div class="layout"><div>
+    <h3 id="mainLabel">Numéros (1 à 49)</h3><div class="numbers" id="mainNumbers"></div>
+    <h3 id="extraLabel">Numéro Chance (1 à 10)</h3><div class="numbers" id="extraNumbers"></div>
+    <div class="actions"><button class="secondary" onclick="flash()">Flash aléatoire</button><button class="secondary" onclick="clearSelection()">Effacer la sélection</button></div>
+   </div><div>
+    <h3>Options de la grille</h3><div class="kpis"><div class="kpi"><strong id="mainCount">0</strong><span>Numéros</span></div><div class="kpi"><strong id="extraCount">0</strong><span id="extraCountLabel">Chance</span></div><div class="kpi"><strong id="combCount">0</strong><span>Combinaisons simples</span></div></div>
+    <div class="check" id="secondWrap"><input type="checkbox" id="secondDraw" onchange="render()"><label for="secondDraw">Afficher le prix avec le 2nd Tirage (+ 0,80 € par combinaison simple)</label></div>
+    <div class="check hidden" id="starPlusWrap"><input type="checkbox" id="starPlus" onchange="render()"><label for="starPlus">Afficher le prix avec l’option Étoile+ (+ 1,00 € par combinaison simple)</label></div>
+    <div class="muted" id="optionNotice">Options affichées à titre indicatif uniquement. À sélectionner et à régler directement sur le site FDJ.</div>
+    <div class="notice" id="validity">Sélectionne 5 numéros et 1 Chance pour une grille simple. Tu peux augmenter la sélection pour créer une grille multiple.</div>
+    <div class="row"><span>Prix total indicatif</span><strong class="total" id="entryPrice">0,00 €</strong></div>
+    <button id="addBtn" onclick="addEntry()" disabled>Ajouter cette grille</button>
+   </div></div>
+  </section>
+ </div>
+ <div class="csv-section">
+  <h3>Importation et exportation des grilles (CSV)</h3>
+  <div class="muted">Importez ou exportez vos grilles au format CSV pour les conserver ou les transférer. L’importation directe de fichiers CSV sur le site FDJ n’est pas confirmée à ce jour.</div>
+  <div class="actions">
+   <label class="filelabel">Importer un fichier CSV<input id="csvFile" type="file" accept=".csv,text/csv" style="display:none" onchange="importCSVFile(event)"></label>
+   <button class="secondary" onclick="exportCSV()">Exporter en CSV</button>
+   <button onclick="copyAllCurrentGame()">Copier vos grilles</button>
+  </div>
+  <div id="copyStatus" class="result hidden"></div>
+  <div id="copyProgress" class="muted">0 copiée / 0 • 0 restante</div>
+  <details style="margin-top:10px"><summary class="muted" style="cursor:pointer">Importer en collant le contenu d’un CSV</summary><textarea id="csvPaste" rows="4" placeholder="Collez ici le contenu du fichier CSV"></textarea><div class="actions"><button onclick="importCSVText($('csvPaste').value)">Importer le texte CSV</button></div></details>
+  <div class="muted" style="margin-top:8px">« Copier vos grilles » copie toutes les grilles du jeu sélectionné. Pour copier une seule grille, utilisez le bouton « Copier » dans la liste des grilles enregistrées.</div>
+ </div>
+</section>
+<section>
+ <div class="panel">
+  <div class="row"><h2>Détail des grilles enregistrées</h2><button class="secondary no-print" onclick="window.print()">Imprimer</button></div>
+  <div id="basket"></div>
+  <div class="muted" style="margin-top:8px">Les grilles sont conservées sur cet appareil dans ce navigateur.</div>
+ </div>
+</section>
+<div class="foot">Outil de préparation et de suivi uniquement. Il ne valide aucun jeu auprès de la FDJ. Les résultats et gains doivent être confirmés auprès de la FDJ.</div>
+</main>
+<script>
+'use strict';
+const state={game:'loto',main:[],extra:[],entries:[],copied:new Set()};
+// Remplacer VOTRE-COMPTE par le nom du compte GitHub qui hébergera le dépôt MAGIC.
+const MAGIC_DATA_URL='https://raw.githubusercontent.com/VOTRE-COMPTE/loto227-pro-magic/main/data/history.json';
+let magicEnabled=false,magicHistory=null,magicSets={loto:null,euro:null};
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n||0).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+function cfg(){return state.game==='loto'?{mainMax:49,extraMax:10,minM:5,minE:1,unit:2.2,extraName:'Chance'}:{mainMax:50,extraMax:12,minM:5,minE:2,unit:2.5,extraName:'Étoiles'};}
+function choose(n,k){if(k<0||k>n)return 0;let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return Math.round(v);}
+function allowed(game,m,e){return game==='loto'?(m>=5&&m<=9&&e>=1&&e<=10):(m>=5&&m<=10&&e>=2&&e<=12);}
+function countComb(game,m,e){return game==='loto'?choose(m,5)*e:choose(m,5)*choose(e,2);}
+function price(game,m,e,opts={}){let n=countComb(game,m,e),unit=game==='loto'?2.2:2.5,p=n*unit;if(game==='loto'&&opts.second)p+=n*.8;if(game==='euro'&&opts.starPlus)p+=n*1;return p;}
+function setGame(g){state.game=g;state.main=[];state.extra=[];$('tab-loto').classList.toggle('active',g==='loto');$('tab-euro').classList.toggle('active',g==='euro');$('gameTitle').textContent=g==='loto'?'Créer une grille Loto':'Créer une grille EuroMillions';$('gameSubtitle').textContent=g==='loto'?'5 à 9 numéros • 1 à 10 numéros Chance':'5 à 10 numéros • 2 à 12 étoiles';$('gamePrice').textContent=g==='loto'?'2,20 € la combinaison simple':'2,50 € la combinaison simple';$('mainLabel').textContent=g==='loto'?'Numéros (1 à 49)':'Numéros (1 à 50)';$('extraLabel').textContent=g==='loto'?'Numéro Chance (1 à 10)':'Étoiles (1 à 12)';$('extraCountLabel').textContent=g==='loto'?'Chance':'Étoiles';$('secondWrap').classList.toggle('hidden',g!=='loto');$('starPlusWrap').classList.toggle('hidden',g!=='euro');$('optionNotice').textContent=g==='loto'?'Option 2nd Tirage : estimation uniquement, à sélectionner et à régler directement sur le site FDJ.':'Option Étoile+ : estimation uniquement, à sélectionner et à régler directement sur le site FDJ.';render();if(magicEnabled&&magicSets[g]){const r=applyMagicToCurrentGame();const meta=magicHistory[g];$('magicStatus').textContent='MAGIC actif : '+r.replaced+' grille(s) régénérée(s) si nécessaire. Les prochaines générations automatiques et manuelles seront filtrées.';}}
+function toggle(arr,n){let i=arr.indexOf(n);if(i>=0)arr.splice(i,1);else arr.push(n);arr.sort((a,b)=>a-b);render();}
+function renderBalls(){let c=cfg();$('mainNumbers').innerHTML='';$('extraNumbers').innerHTML='';for(let n=1;n<=c.mainMax;n++){let b=document.createElement('button');b.type='button';b.className='ball'+(state.main.includes(n)?' selected':'');b.textContent=n;b.onclick=()=>toggle(state.main,n);$('mainNumbers').append(b);}for(let n=1;n<=c.extraMax;n++){let b=document.createElement('button');b.type='button';b.className='ball'+(state.extra.includes(n)?' selected':'')+(state.game==='euro'?' star':'');b.textContent=n;b.onclick=()=>toggle(state.extra,n);$('extraNumbers').append(b);}}
+function render(){renderBalls();let m=state.main.length,e=state.extra.length,valid=allowed(state.game,m,e),n=valid?countComb(state.game,m,e):0,opts={second:$('secondDraw').checked,starPlus:state.game==='euro'&&$('starPlus').checked};$('mainCount').textContent=m;$('extraCount').textContent=e;$('combCount').textContent=n;$('entryPrice').textContent=fmt(valid?price(state.game,m,e,opts):0);$('addBtn').disabled=!valid;$('validity').textContent=valid?(m===5&&e===(state.game==='loto'?1:2)?'Grille simple valide.':'Grille multiple valide : '+n+' combinaisons simples.'):'Sélection non valide. '+(state.game==='loto'?'Choisis 5 à 9 numéros et 1 à 10 Chances.':'Choisis 5 à 10 numéros et 2 à 12 étoiles.');renderBasket();updateBudgetPreview();}
+function clearSelection(){state.main=[];state.extra=[];render();}
+function pick(max,count){let a=[];while(a.length<count){let n=1+Math.floor(Math.random()*max);if(!a.includes(n))a.push(n);}return a.sort((x,y)=>x-y);}
+function flash(){let c=cfg();state.main=pick(c.mainMax,c.minM);state.extra=pick(c.extraMax,c.minE);render();}
+function addEntry(){let m=state.main.length,e=state.extra.length,opts={second:$('secondDraw').checked,starPlus:state.game==='euro'&&$('starPlus').checked};if(!allowed(state.game,m,e))return;let candidate={id:makeId(),game:state.game,main:[...state.main],extra:[...state.extra],opts,comb:countComb(state.game,m,e),cost:price(state.game,m,e,opts)};if(magicEnabled&&entryHasHistorical(candidate,magicSets[state.game])){const used=new Set(state.entries.filter(x=>x.game===state.game).map(gridKey));const replacement=generateMagicCandidate(state.game,m,e,opts,magicSets[state.game],used);if(!replacement){alert('MAGIC : aucune combinaison de remplacement disponible pour cette grille.');return;}candidate=replacement;$('magicStatus').textContent='MAGIC actif : la grille manuelle contenait une combinaison déjà sortie. Elle a été remplacée automatiquement.';}state.entries.push(candidate);save();clearSelection();}
+function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,9);}
+function save(){try{localStorage.setItem('loto227pro_entries_v3',JSON.stringify(state.entries));}catch(e){alert('La sauvegarde locale est indisponible sur ce navigateur. Pense à exporter tes grilles en CSV.');}}
+function load(){try{let raw=localStorage.getItem('loto227pro_entries_v3');if(!raw)raw=localStorage.getItem('loto227pro_entries_v2');let a=JSON.parse(raw||'[]');state.entries=Array.isArray(a)?a.filter(validEntry).map(normalizeEntry):[];let c=JSON.parse(localStorage.getItem('loto227pro_copied_v1')||'[]');state.copied=new Set(Array.isArray(c)?c.map(String):[]);}catch(e){state.entries=[];state.copied.clear();}}
+function saveCopied(){try{localStorage.setItem('loto227pro_copied_v1',JSON.stringify([...state.copied]));}catch(e){}}
+function validEntry(x){return x&&['loto','euro'].includes(x.game)&&Array.isArray(x.main)&&Array.isArray(x.extra)&&allowed(x.game,x.main.length,x.extra.length)&&new Set(x.main).size===x.main.length&&new Set(x.extra).size===x.extra.length;}
+function normalizeEntry(x){let opts={second:!!(x.opts&&x.opts.second),starPlus:x.game==='euro'&&!!(x.opts&&x.opts.starPlus)};return {id:x.id||makeId(),game:x.game,main:x.main.map(Number).sort((a,b)=>a-b),extra:x.extra.map(Number).sort((a,b)=>a-b),opts,comb:countComb(x.game,x.main.length,x.extra.length),cost:price(x.game,x.main.length,x.extra.length,opts)};}
+function renderBasket(){
+ let html='',comb=0,cost=0;
+ state.entries.forEach((raw,i)=>{
+  let x=normalizeEntry(raw);comb+=x.comb;cost+=x.cost;
+  const isCopied=state.copied.has(String(x.id));
+  html+=`<div class="ticket"><div class="ticket-head"><strong>${x.game==='loto'?'LOTO':'EUROMILLIONS'} • ${x.main.length===5&&x.extra.length===(x.game==='loto'?1:2)?'Simple':'Multiple'}</strong><div class="actions"><button class="${isCopied?'secondary':'primary'}" onclick="copyOneGrid(${i})">${isCopied?'Copiée':'Copier'}</button><button class="danger" onclick="removeEntry(${i})">Supprimer</button></div></div><div class="mini-balls">${x.main.map(n=>`<span class="mini">${n}</span>`).join('')} ${x.extra.map(n=>`<span class="mini gold">${n}</span>`).join('')}</div><div class="muted">${x.comb} combinaison(s) • ${fmt(x.cost)}${x.opts.second?' • 2nd Tirage estimé':''}${x.opts.starPlus?' • Étoile+ estimée':''}</div></div>`;
+ });
+ $('basket').innerHTML=html||'<p class="muted">Aucune grille enregistrée pour le moment.</p>';
+ $('entryCount').textContent=state.entries.length+' grille(s)';
+ $('totalComb').textContent=comb;$('totalCost').textContent=fmt(cost);
+ 
+ const gameEntries=state.entries.filter(x=>x.game===state.game),copied=gameEntries.filter(x=>state.copied.has(String(x.id))).length;
+ $('copyProgress').textContent=copied+' copiée(s) sur '+gameEntries.length+' • '+(gameEntries.length-copied)+' restante(s) à copier';
+}
+function gridText(raw){
+ const x=normalizeEntry(raw),lines=[];
+ expand(x).forEach(c=>{if(x.game==='loto')lines.push('LOTO : '+c.main.join(' ')+' | Chance : '+c.extra.join(' '));else lines.push('EUROMILLIONS : '+c.main.join(' ')+' | Étoiles : '+c.extra.join(' '));});
+ return lines.join('\n');
+}
+async function copyTextToClipboard(output){
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(output);return true;}}catch(e){}
+ const area=document.createElement('textarea');area.value=output;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();let ok=false;try{ok=document.execCommand('copy');}catch(e){}area.remove();return ok;
+}
+async function copyOneGrid(i){
+ const raw=state.entries[i];if(!raw)return;
+ const ok=await copyTextToClipboard(gridText(raw));
+ const status=$('copyStatus');status.classList.remove('hidden');
+ if(ok){state.copied.add(String(raw.id));saveCopied();status.textContent='Grille copiée. Tu peux la coller directement sur le site FDJ.';}
+ else status.textContent='La copie automatique a échoué sur cet appareil. Autorise l’accès au presse-papiers puis réessaie.';
+ renderBasket();
+}
+async function copyAllCurrentGame(){
+ const all=state.entries.filter(x=>x.game===state.game);
+ if(!all.length){alert('Aucune grille à copier.');return;}
+ const ok=await copyTextToClipboard(all.map(gridText).join('\n'));
+ const status=$('copyStatus');status.classList.remove('hidden');
+ if(ok){all.forEach(x=>state.copied.add(String(x.id)));saveCopied();status.textContent='Les '+all.length+' grilles ont été copiées. Tu peux les coller directement sur le site FDJ.';}
+ else status.textContent='La copie automatique a échoué sur cet appareil. Réessaie.';
+ renderBasket();
+}
+
+function removeEntry(i){const x=state.entries[i];if(x)state.copied.delete(String(x.id));state.entries.splice(i,1);saveCopied();save();renderBasket();}
+function clearBasket(){if(!confirm('Supprimer toutes les grilles enregistrées, Loto et EuroMillions ?'))return;state.entries=[];state.copied.clear();saveCopied();save();renderBasket();}
+function clearCurrentGame(){
+ const name=state.game==='loto'?'Loto':'EuroMillions';
+ const count=state.entries.filter(x=>x.game===state.game).length;
+ if(!count){alert('Aucune grille '+name+' à effacer.');return;}
+ if(!confirm('Effacer les '+count+' grille(s) '+name+' ? Les grilles de l’autre jeu seront conservées.'))return;
+ state.entries=state.entries.filter(x=>x.game!==state.game);state.copied=new Set([...state.copied].filter(id=>state.entries.some(x=>String(x.id)===id)));saveCopied();save();renderBasket();$('batchMessage').textContent='Toutes les grilles '+name+' ont été effacées.';$('batchMessage').classList.remove('hidden');
+}
+function getGridTemplate(){
+ const c=cfg(),valid=allowed(state.game,state.main.length,state.extra.length);
+ const m=valid?state.main.length:c.minM,e=valid?state.extra.length:c.minE;
+ const opts={second:state.game==='loto'&&$('secondDraw').checked,starPlus:state.game==='euro'&&$('starPlus').checked};
+ return {m,e,opts,unitCost:price(state.game,m,e,opts)};
+}
+function updateBudgetPreview(){
+ const field=$('budget'),stateLabel=$('budgetState'),hint=$('budgetHint');if(!field||!stateLabel)return;
+ const raw=field.value.trim(),budget=Number(raw),t=getGridTemplate();
+ if(!raw||!Number.isFinite(budget)||budget<=0){stateLabel.textContent='Quantité selon budget : —';stateLabel.style.color='inherit';hint.textContent='Avec un budget, la quantité est calculée automatiquement. Sans budget, indiquez le nombre de grilles souhaité. ';return;}
+ const qty=Math.floor((budget+1e-9)/t.unitCost);
+ $('batchQty').value=qty>0?qty:'';
+ if(qty<1){stateLabel.textContent='Budget insuffisant';stateLabel.style.color='#b42318';hint.textContent='Il faut au minimum '+fmt(t.unitCost)+' pour une grille avec la sélection et les options actuelles.';}
+ else {stateLabel.textContent=qty+' grille(s) possibles';stateLabel.style.color='#16834a';hint.textContent='À '+fmt(t.unitCost)+' par grille, '+qty+' grille(s) coûteront '+fmt(qty*t.unitCost)+'. Solde non utilisé : '+fmt(budget-qty*t.unitCost)+'. Le budget détermine la quantité générée.';}
+}
+function generateFromInput(){
+ const budgetRaw=$('budget').value.trim();let qty;
+ if(budgetRaw&&Number(budgetRaw)>0){const t=getGridTemplate(),budget=Number(budgetRaw);qty=Math.floor((budget+1e-9)/t.unitCost);if(!Number.isSafeInteger(qty)||qty<1){alert('Le budget est inférieur au prix d’une grille ('+fmt(t.unitCost)+').');return;}}
+ else {const raw=$('batchQty').value.trim();qty=Number(raw);if(!raw||!Number.isSafeInteger(qty)||qty<1){alert('Saisis un nombre entier de grilles supérieur ou égal à 1.');return;}}
+ generateBatch(qty);
+}
+function gridKey(x){return x.game+'|'+x.main.slice().sort((a,b)=>a-b).join(',')+'|'+x.extra.slice().sort((a,b)=>a-b).join(',');}
+function simpleKey(game,main,extra){return main.slice().sort((a,b)=>a-b).join(',')+'|'+extra.slice().sort((a,b)=>a-b).join(',');}
+function entryHasHistorical(x,set){if(!set)return false;return expand(x).some(c=>set.has(simpleKey(x.game,c.main,c.extra)));}
+function buildMagicSets(data){let out={loto:new Set(),euro:new Set()};for(const g of ['loto','euro']){const rows=data&&data[g]&&data[g].draws;if(!Array.isArray(rows)||!rows.length)throw Error('Historique '+(g==='loto'?'Loto':'EuroMillions')+' absent ou vide.');for(const r of rows){if(!Array.isArray(r.main)||!Array.isArray(r.extra))continue;out[g].add(simpleKey(g,r.main.map(Number),r.extra.map(Number)));}}return out;}
+async function loadMagicHistory(){if(magicSets.loto&&magicSets.euro)return;if(MAGIC_DATA_URL.includes('VOTRE-COMPTE'))throw Error('Le service MAGIC doit d’abord être publié sur GitHub.');const response=await fetch(MAGIC_DATA_URL,{cache:'no-store'});if(!response.ok)throw Error('Impossible de télécharger la base historique (HTTP '+response.status+').');const data=await response.json();if(data.schema!==1)throw Error('Version de la base historique non reconnue.');magicSets=buildMagicSets(data);magicHistory=data;}
+function refreshMagicButton(){const b=$('magicButton');if(!b)return;b.textContent=magicEnabled?'MAGIC activé':'Activer MAGIC';b.style.background=magicEnabled?'#16834a':'#b98200';b.title=magicEnabled?'MAGIC est actif pour les prochaines générations.':'Active MAGIC avant ou après avoir créé tes grilles.';}
+function generateMagicCandidate(game,m,e,opts,set,used){const max=60000;for(let i=0;i<max;i++){const x={id:makeId(),game,main:pick(game==='loto'?49:50,m),extra:pick(game==='loto'?10:12,e),opts:{...opts},comb:countComb(game,m,e),cost:price(game,m,e,opts)};const k=gridKey(x);if(used.has(k)||entryHasHistorical(x,set))continue;return x;}return null;}
+function applyMagicToCurrentGame(){const current=state.entries.filter(x=>x.game===state.game),others=state.entries.filter(x=>x.game!==state.game);let used=new Set(others.map(gridKey)),replaced=0,failed=0;const result=[];for(const raw of current){const x=normalizeEntry(raw);if(!entryHasHistorical(x,magicSets[state.game])){result.push(x);used.add(gridKey(x));continue;}const replacement=generateMagicCandidate(x.game,x.main.length,x.extra.length,x.opts,magicSets[state.game],used);if(!replacement){result.push(x);used.add(gridKey(x));failed++;continue;}result.push(replacement);used.add(gridKey(replacement));replaced++;state.copied.delete(String(x.id));}state.entries=[...others,...result];saveCopied();save();renderBasket();return {replaced,failed};}
+async function toggleMagic(){if(magicEnabled){magicEnabled=false;refreshMagicButton();$('magicStatus').textContent='MAGIC désactivé. Les prochaines générations ne seront plus filtrées.';return;}const b=$('magicButton');b.disabled=true;b.textContent='Activation…';try{await loadMagicHistory();magicEnabled=true;refreshMagicButton();const info=applyMagicToCurrentGame();$('magicStatus').textContent='MAGIC activé : '+info.replaced+' grille(s) régénérée(s) parmi vos grilles déjà enregistrées.'+(info.failed?' '+info.failed+' grille(s) n’ont pas pu être remplacées.':'')+' Toutes les prochaines générations automatiques et manuelles seront filtrées.';}catch(err){magicEnabled=false;refreshMagicButton();$('magicStatus').textContent='MAGIC indisponible pour le moment : '+err.message;alert('MAGIC : '+err.message);}finally{b.disabled=false;refreshMagicButton();}}
+function generateBatch(qty){
+ const c=cfg(),templateValid=allowed(state.game,state.main.length,state.extra.length);
+ const m=templateValid?state.main.length:c.minM,e=templateValid?state.extra.length:c.minE;
+ const opts={second:$('secondDraw').checked,starPlus:state.game==='euro'&&$('starPlus').checked};
+ const others=state.entries.filter(x=>x.game!==state.game);
+ const created=[],seen=new Set();let attempts=0,maxAttempts=qty*(magicEnabled?60000:300);
+ while(created.length<qty&&attempts<maxAttempts){attempts++;let x;if(magicEnabled){x=generateMagicCandidate(state.game,m,e,opts,magicSets[state.game],seen);if(!x)break;}else{let main=pick(c.mainMax,m),extra=pick(c.extraMax,e);x={id:makeId(),game:state.game,main,extra,opts:{...opts},comb:countComb(state.game,m,e),cost:price(state.game,m,e,opts)};}let key=gridKey(x);if(seen.has(key))continue;seen.add(key);created.push(x);}
+ if(created.length!==qty){$('batchMessage').textContent=magicEnabled?'MAGIC : impossible de trouver '+qty+' grilles différentes et compatibles avec l’historique pour ce format. Les anciennes grilles sont conservées.':'Impossible de créer le nombre demandé sans doublon avec ce format de grille. Aucun remplacement effectué.';$('batchMessage').classList.remove('hidden');return;}
+ state.entries=[...others,...created];state.copied=new Set([...state.copied].filter(id=>state.entries.some(x=>String(x.id)===id)));saveCopied();save();renderBasket();clearSelection();$('batchMessage').textContent='Terminé : exactement '+qty+' grilles '+(state.game==='loto'?'Loto':'EuroMillions')+' enregistrées.'+(magicEnabled?' MAGIC a écarté les combinaisons déjà sorties dans l’historique FDJ.':' Les anciennes grilles de ce jeu ont été remplacées ; celles de l’autre jeu sont conservées.');$('batchMessage').classList.remove('hidden');
+}
+function combinations(arr,k){let out=[];function go(start,cur){if(cur.length===k){out.push([...cur]);return;}for(let i=start;i<=arr.length-(k-cur.length);i++){cur.push(arr[i]);go(i+1,cur);cur.pop();}}go(0,[]);return out;}
+function expand(x){if(x.game==='loto')return combinations(x.main,5).flatMap(a=>x.extra.map(e=>({main:a,extra:[e]})));return combinations(x.main,5).flatMap(a=>combinations(x.extra,2).map(e=>({main:a,extra:e})));}
+function exportCSV(){if(!state.entries.length){alert('Aucune grille à exporter.');return;}let rows=[['Jeu','Type','Numeros','Chance_ou_Etoiles','Second_Tirage','Etoile_Plus']];state.entries.forEach(raw=>{let x=normalizeEntry(raw);rows.push([x.game==='loto'?'LOTO':'EUROMILLIONS',x.main.length===5&&x.extra.length===(x.game==='loto'?1:2)?'Simple':'Multiple',x.main.join('|'),x.extra.join('|'),x.opts.second?'Oui':'Non',x.opts.starPlus?'Oui':'Non']);});let csv='\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');downloadBlob(csv,'loto227pro_grilles.csv','text/csv;charset=utf-8');}
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"';}
+function downloadBlob(content,name,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function parseCSV(text){let rows=[],row=[],cell='',quoted=false;for(let i=0;i<text.length;i++){let ch=text[i];if(quoted){if(ch==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(ch==='"')quoted=false;else cell+=ch;}else{if(ch==='"')quoted=true;else if(ch==='; '||ch===';') {row.push(cell);cell='';}else if(ch===','||ch==='\t'){row.push(cell);cell='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(v=>v.trim()!==''))rows.push(row);row=[];cell='';}else cell+=ch;}}row.push(cell);if(row.some(v=>v.trim()!==''))rows.push(row);return rows;}
+function truth(v){return /^(oui|yes|1|true|x)$/i.test(String(v||'').trim());}
+function importCSVFile(ev){let f=ev.target.files&&ev.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{importCSVText(String(reader.result||''));ev.target.value='';};reader.onerror=()=>alert('Impossible de lire ce fichier CSV.');reader.readAsText(f,'UTF-8');}
+function importCSVText(text){
+ try{
+  let rows=parseCSV(String(text||'').replace(/^\uFEFF/,''));if(rows.length<2)throw Error('Le fichier est vide ou ne contient aucune grille.');
+  let headers=rows[0].map(x=>x.trim().toLowerCase().replace(/[\s-]+/g,'_'));
+  const idx=(...names)=>headers.findIndex(h=>names.includes(h));
+  let gi=idx('jeu','game'),mi=idx('numeros','numbers'),ei=idx('chance_ou_etoiles','chance','etoiles','stars'),si=idx('second_tirage','second'),pi=idx('etoile_plus','starplus');
+  let imported=[];
+  if(mi>=0&&ei>=0){
+   rows.slice(1).forEach(r=>{let game=gi>=0&&/euro/i.test(r[gi]||'')?'euro':'loto';let main=splitList(r[mi]),extra=splitList(r[ei]);let opts={second:si>=0&&truth(r[si]),starPlus:pi>=0&&truth(r[pi])};let x={id:makeId(),game,main,extra,opts};if(validEntry(x)&&numbersInRange(x))imported.push(normalizeEntry(x));});
+  }else{
+   // Compatibility with earlier CSV exports using Numero1..Numero5 and Chance/Etoile columns.
+   let gameCol=idx('jeu','game'),gridCol=idx('grille','grid'),nCols=headers.map((h,i)=>/^numero[1-5]$/.test(h)?i:-1).filter(i=>i>=0),chanceCol=idx('numerochance','chance','chance_ou_etoile1','etoile1'),star2Col=idx('etoile2','etoile_2'),secondCol=idx('2nd_tirage','second_tirage'),plusCol=idx('etoileplus','etoile_plus');
+   if(nCols.length<5)throw Error('Colonnes non reconnues. Utilise un CSV exporté par LOTO 227 PRO.');
+   let groups=new Map();rows.slice(1).forEach((r,i)=>{let game=gameCol>=0&&/euro/i.test(r[gameCol]||'')?'euro':'loto',key=game+'|'+(gridCol>=0?(r[gridCol]||String(i)):'row'+i);let main=nCols.map(j=>Number(r[j])).filter(Number.isFinite),extra=[chanceCol>=0?Number(r[chanceCol]):NaN,star2Col>=0?Number(r[star2Col]):NaN].filter(Number.isFinite);let g=groups.get(key)||{game,main:new Set(),extra:new Set(),opts:{second:secondCol>=0&&truth(r[secondCol]),starPlus:plusCol>=0&&truth(r[plusCol])}};main.forEach(n=>g.main.add(n));extra.forEach(n=>g.extra.add(n));groups.set(key,g);});
+   groups.forEach(g=>{let x={game:g.game,main:[...g.main].sort((a,b)=>a-b),extra:[...g.extra].sort((a,b)=>a-b),opts:g.opts};if(validEntry(x)&&numbersInRange(x))imported.push(normalizeEntry(x));});
+  }
+  if(!imported.length)throw Error('Aucune grille valide trouvée dans le CSV.');
+  const gamesInFile=[...new Set(imported.map(x=>x.game))];
+  const gameNames=gamesInFile.map(g=>g==='loto'?'Loto':'EuroMillions').join(' et ');
+  if(!confirm(imported.length+' grille(s) trouvée(s) pour '+gameNames+'. Remplacer les grilles déjà enregistrées pour ce(s) jeu(x) par le contenu du CSV ? Les grilles des autres jeux seront conservées.'))return;
+  state.entries=state.entries.filter(x=>!gamesInFile.includes(x.game)).concat(imported);state.copied=new Set([...state.copied].filter(id=>state.entries.some(x=>String(x.id)===id)));saveCopied();
+  save();renderBasket();$('csvPaste').value='';alert(imported.length+' grille(s) importée(s). Les anciennes grilles du ou des jeux présents dans le fichier ont été remplacées.');
+ }catch(err){alert('Importation impossible : '+err.message);}
+}
+function splitList(s){return String(s||'').split(/[|,\s]+/).filter(Boolean).map(Number).filter(Number.isFinite);}
+function numbersInRange(x){let maxM=x.game==='loto'?49:50,maxE=x.game==='loto'?10:12;return x.main.every(n=>Number.isInteger(n)&&n>=1&&n<=maxM)&&x.extra.every(n=>Number.isInteger(n)&&n>=1&&n<=maxE);}
+$('secondDraw').addEventListener('change',render);$('starPlus').addEventListener('change',render);load();render();
+</script></body></html>
